@@ -2,7 +2,7 @@ const express = require("express");
 const router = express.Router();
 
 // Temporary demo storage
-let passengerPreferences = {};
+let passengerPreferences = new Map();
 
 // Save passenger preferences with consent
 router.post("/save", (req, res) => {
@@ -22,7 +22,7 @@ router.post("/save", (req, res) => {
     });
   }
 
-  passengerPreferences[passengerId] = preferences;
+  passengerPreferences.set(passengerId,preferences);
 
   res.json({
     success: true,
@@ -34,7 +34,7 @@ router.post("/save", (req, res) => {
 // View saved preferences
 router.get("/:passengerId", (req, res) => {
   const preferences =
-    passengerPreferences[req.params.passengerId];
+    passengerPreferences.get(req.params.passengerId);
 
   if (!preferences) {
     return res.status(404).json({
@@ -48,7 +48,7 @@ router.get("/:passengerId", (req, res) => {
 
 // Delete saved preferences
 router.delete("/:passengerId", (req, res) => {
-  delete passengerPreferences[req.params.passengerId];
+  delete passengerPreferences.delete(req.params.passengerId);
 
   res.json({
     success: true,
